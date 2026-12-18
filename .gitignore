@@ -1,0 +1,10 @@
+# Operating system metadata
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor metadata
+*.swp
+*.swo
+*~
