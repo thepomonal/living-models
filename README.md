@@ -42,15 +42,13 @@ Use Living Models as classroom openers, discussion prompts, companions to physic
 
 Adapt the models to your own teaching methods, subjects and students.
 
-## Using GitHub and D2L
+## Using GitHub
 
 No command line is necessary.
 
 1. Open the HTML file in the GitHub repository.
-2. Select Raw and copy the source or download the file.
-3. Open the downloaded HTML file in your browser.
-4. Upload the HTML file to your D2L course using Manage Files.
-5. Add the file to your course content and preview it as a student.
+2. Download the raw HTML file.
+3. Open the downloaded file in your browser.
 
 ## For developers
 
