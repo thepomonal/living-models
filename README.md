@@ -1,31 +1,72 @@
 # Living Models
 
-Interactive explorations of living systems.
+When we created the Living Models series, we wanted to feel what it means to embody knowledge.
 
-An educational collection by Alchemy Live Media (ALM).
+Living Models invites deeper questioning through intuitive interactions with complex subjects in three simple steps:
 
-Explore the phenomenon first, then the idea, then the claim. Each étude is a small interactive model designed to make a scientific idea approachable without hiding its limitations.
+1. Answer a question.
+2. Find a non-verbal route to understanding it.
+3. Make it understandable to others.
 
 ## Start here
 
-**Morphogenesis** — explore how local reaction and diffusion rules can generate spatial patterns. Change the available controls and compare the resulting structures. The model illustrates a mechanism of pattern formation; it is not a complete simulation of biological development.
+[Morphogenesis](morphogenesis.html) — explore how local reaction and diffusion rules generate spatial patterns.
 
-The collection is being prepared for classroom use. The intended distribution is a self-contained HTML file per demo: download the file and open it in a modern browser. No installation, account or paid subscription is intended to be required. Offline operation and browser compatibility are release acceptance criteria, not yet certified by this documentation.
+Download the HTML file and open it in a modern browser.
+
+## Make your own
+
+Choose a subject you want to understand.
+
+Our production method is simple:
+
+1. Start with a WebGL toy.
+2. Write the slides.
+3. Craft the interaction model.
+
+Begin with an AI assistant and describe the phenomenon you want to explore.
+
+For example:
+
+> Create an interactive WebGL model of osmosis in a single HTML file. Let me explore the phenomenon through direct interaction.
+
+Open the resulting file in your browser. Experiment with it. Ask questions about what you observe.
+
+Then write your explanation in your own words and ask the assistant to incorporate it into the experience.
+
+Refine the interactions until they communicate what you want others to understand.
 
 ## For educators
 
-Use an étude as a short exploration, a discussion prompt or a companion to a physical classroom demonstration. Ask learners to predict, change one condition, observe and explain. Consult each demo's scientific notes and limitations before assigning it.
+Use Living Models as classroom openers, discussion prompts, companions to physical demonstrations or independent explorations.
+
+Adapt the models to your own teaching methods, subjects and students.
+
+## Using GitHub
+
+No command line is necessary.
+
+1. Open the HTML file in the GitHub repository.
+2. Download the raw HTML file.
+3. Open the downloaded file in your browser.
 
 ## For developers
 
-Read the source. Change the rules. Each étude is intended to include a small welcome in the browser console. Morphogenesis establishes the precedent for further console exploration.
+Read the source. Change the rules.
+
+Clone the repository:
+
+```sh
+git clone https://github.com/thepomonal/living-models.git
+cd living-models
+```
+
+Create a branch for your changes, edit the HTML and test it in your browser. Submit a pull request to contribute your work.
+
+Explore the browser console for additional technical and scientific material.
 
 ## Reuse
 
 Original code is released under 0BSD; original educational materials under CC0 1.0. ALM marks are reserved and third-party materials retain their own terms. See [LICENSING.md](LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 See [PRIVACY.md](PRIVACY.md) for our distribution commitments and [CONTRIBUTING.md](CONTRIBUTING.md) for our contribution policy.
-
-## Project status
-
-Initial collection in preparation. The approved Morphogenesis build is the first intended inclusion. Public release and verification are pending. Repository: https://github.com/thepomonal/living-models.
