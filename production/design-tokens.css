@@ -1,0 +1,13 @@
+:root {
+  --bg: #0b0c0e;
+  --phenomenon: #6ee7b7;
+  --info: #ffd08a;
+  --text: #e8e6e1;
+  --lm-control-size: 48px;
+  --lm-control-inset: 16px;
+  --lm-title-font: Arial, Helvetica, sans-serif;
+  --lm-title-weight: 300;
+  --lm-title-tracking: -.045em;
+  --lm-title-size: clamp(12px, 8.4vw, 180px);
+}
+/* Extracted from Morphogenesis; not yet integrated into a validated template. */
