@@ -8,3 +8,18 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Python development
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Browser testing
+test-results/
+playwright-report/
+
+# Local configuration
+.env
+.env.*
+!.env.example

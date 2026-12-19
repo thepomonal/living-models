@@ -61,7 +61,7 @@ git clone https://github.com/thepomonal/living-models.git
 cd living-models
 ```
 
-Create a branch for your changes, edit the HTML and test it in your browser. Submit a pull request to contribute your work.
+Create a branch for your changes, edit the HTML and test it in your browser. Consult CONTRIBUTING.md before proposing contributions.
 
 Explore the browser console for additional technical and scientific material.
 
