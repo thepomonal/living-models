@@ -1,9 +1,11 @@
 # Living Models production kit
 
-Status: foundation; not yet a release gate.
+See [assembly and verification](README.md) and [release review](../tests/acceptance.md).
 
 ## Authority
-Morphogenesis: Git blob 2c11c463808ab6b54a140b366847b701837a4422, morphogenesis.html. Preserve the original. Diesel study-aid source must be recovered and pinned before extracting its architecture.
+Morphogenesis: Git blob 2c11c463808ab6b54a140b366847b701837a4422, morphogenesis.html. Preserve the original. The study atlas derives from diesel-study-atlas-audio-refined.html, the MG review copy. Its SHA-256 is 7929f8df6a279de89d7dfd153a850df537c304a5e081e112ad4e3e2965b76038. The original mechanism, explanatory cards and soundtrack remain outside the kit.
+
+The étude retains the pinned eight-second idle timer. Its title and primer come from Morphogenesis. The study template retains the Diesel atlas layout with component selection, manual stepping and a randomized quiz. It adds focus containment and uses the unit count for scoring. The shared core manages focus and optional audio consent.
 
 ## Protected scope
 Title, typography, semantic interface colors, control geometry, navigation, dismissal, focus, reduced motion and audio consent. Rendering, scientific model, materials, choreography and music remain creative scope.
