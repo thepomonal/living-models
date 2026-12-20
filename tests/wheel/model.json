@@ -1,0 +1,10 @@
+{
+  "family":"study-aid", "title":"Wheel", "atlasTitle":"Explore the wheel",
+  "operation":"Turn the wheel. Which parts travel farthest in one revolution?",
+  "back":"−15°", "forward":"+15°",
+  "units":[
+    ["Hub","The center of the wheel stays on the axis.","Hub",0],
+    ["Spoke","A spoke connects the hub to the rim.","Spoke",45],
+    ["Rim","The outer edge travels the longest path.","Rim",90]
+  ]
+}
