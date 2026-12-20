@@ -19,7 +19,10 @@ class Audit(HTMLParser):
             self.ids.add(a["id"])
         if tag == "input" and a.get("type", "").lower() == "range":
             self.errors.append("Range input requires explicit approval")
-        for key in ("src", "poster", "srcset", "data" if tag == "object" else "unused"):
+        resources = ("src", "poster", "srcset")
+        if tag == "object":
+            resources += ("data",)
+        for key in resources:
             value = a.get(key) or ""
             if value and not value.startswith(("data:", "#")):
                 self.errors.append("External asset: " + value)
@@ -53,7 +56,7 @@ def main():
         failed |= bool(audit.errors)
         if not audit.errors:
             print(f"{path}: static preflight passed")
-    print("Browser regression, offline execution, audio consent and independent review: NOT VERIFIED")
+    print("Static checks only. Run browser checks and record independent review separately.")
     return 1 if failed else 0
 
 if __name__ == "__main__":

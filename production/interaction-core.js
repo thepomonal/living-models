@@ -24,3 +24,30 @@
     if (!dialog.hidden && !dialog.contains(event.target)) dialog.querySelector('#close').focus();
   });
 })();
+
+// Optional. Construct audio inside enable, only after a trusted user gesture.
+function bindSound(button, enable, mute) {
+  let playing = false;
+  const update = value => {
+    playing = value;
+    button.setAttribute('aria-pressed', String(value));
+    button.setAttribute('aria-label', value ? 'Mute soundtrack' : 'Enable soundtrack');
+    button.textContent = value ? 'Sound on' : 'Sound off';
+  };
+  update(false);
+  button.addEventListener('click', async event => {
+    if (!event.isTrusted || button.disabled) return;
+    button.disabled = true;
+    try {
+      if (playing) { mute(); update(false); }
+      else {
+        await enable();
+        if (document.hidden) mute();
+        update(!document.hidden);
+      }
+    } finally { button.disabled = false; }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) { mute(); update(false); }
+  });
+}

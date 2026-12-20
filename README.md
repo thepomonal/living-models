@@ -52,7 +52,7 @@ No command line is necessary.
 
 ## For developers
 
-Read the source. Change the rules.
+Read the source. Change the rules. See the [production kit](production/README.md) for standalone builds and browser tests.
 
 Clone the repository:
 

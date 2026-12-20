@@ -30,6 +30,8 @@ def check(browser, path, width, height, reduced):
     page.goto(path.as_uri())
     page.wait_for_timeout(180)
     assert not errors, errors
+    assert not page.locator('input[type="range"],[role="slider"]:not(svg #wheel[aria-label^="Crankshaft angle"])').count()
+    assert not page.get_by_text("TODO", exact=True).count()
     loc = page.locator
     info, deck = loc("#info"), loc("#deck")
     expect(deck).to_be_hidden()
@@ -41,8 +43,11 @@ def check(browser, path, width, height, reduced):
     assert title["x"] < 50 and title["y"] > height*.6 and title["x"]+title["width"] < box["x"], title
     assert "Arial" in loc("#editorial h1").evaluate("e=>getComputedStyle(e).fontFamily")
     etude = bool(loc("#field").count())
-    diesel = bool(loc("#soundToggle").count())
+    diesel = bool(loc("#hotspots").count())
     if etude:
+        expect(loc("#editorial h1")).to_have_css("font-weight", "300")
+        if reduced:
+            expect(loc("#editorial")).to_have_css("transition-duration", "0s")
         field = loc("#field")
         before = field.evaluate("e=>e.toDataURL()")
         page.touchscreen.tap(100, 130)
@@ -56,6 +61,11 @@ def check(browser, path, width, height, reduced):
         loc("#wheel circle").first.press("Enter")
         expect(loc("#unitTitle")).to_have_text("Hub")
         page.keyboard.press("Escape")
+    else:
+        crank = loc("#wheel")
+        initial = crank.get_attribute("aria-valuenow")
+        crank.press("ArrowRight")
+        assert crank.get_attribute("aria-valuenow") != initial
     info.press("Enter")
     expect(deck).to_be_visible()
     expect(info).to_have_attribute("aria-expanded", "true")
@@ -98,7 +108,7 @@ def check(browser, path, width, height, reduced):
     loc("#close").click()
     expect(deck).to_be_hidden()
     assert page.evaluate("starts") == 0
-    if diesel:
+    if loc("#soundToggle").count():
         sound = loc("#soundToggle")
         sound.click()
         expect(sound).to_have_attribute("aria-pressed", "true")
@@ -113,7 +123,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--diesel", type=Path)
     args = parser.parse_args()
+    if not __debug__:
+        raise RuntimeError("Run without Python optimization to preserve checks")
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
+        valid = render(reference())
+        bad = Path(tmp)/"invalid.html"
+        for defect in ('<input type="range">', '<div id="info"></div>', '<audio autoplay>',
+                       '<script src="remote.js"></script>', '<style>x{background:url(a.png)}</style>'):
+            bad.write_text(valid + defect)
+            run = subprocess.run([sys.executable, ROOT/"production/verify.py", bad], capture_output=True)
+            assert run.returncode == 1 and b"FAIL:" in run.stdout, defect
         files = list(ROOT.glob("*.html"))
         for name, data in [("rebuilt", reference()), ("wheel", project(ROOT/"tests/wheel"))]:
             path = Path(tmp)/(name+".html")

@@ -8,4 +8,4 @@ Run applicable static and browser regression checks before human review. Correct
 
 Implementer, reviewer and convergence responsibilities are distinct. The convergence role rejects builds with failed or missing required evidence. Conflicts with approved references require explicit resolution.
 
-See production/DESIGN-SYSTEM.md. The production kit is under development; it does not supersede existing approved artifacts until validated and accepted.
+Read production/DESIGN-SYSTEM.md and production/README.md. Run python3 tests/browser-checks.py and follow tests/acceptance.md. Keep approved artifacts pinned and unchanged. Record missing independent or educator review explicitly.

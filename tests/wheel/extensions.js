@@ -7,3 +7,13 @@ targets.forEach((part, i) => {
     if (['Enter',' '].includes(e.key)) { e.preventDefault(); selectUnit(i); }
   };
 });
+
+// Silent audio fixture exercises consent without a soundtrack.
+const sound = document.createElement('button');
+sound.id = 'soundToggle';
+document.body.append(sound);
+let context;
+bindSound(sound, () => {
+  context ||= new AudioContext();
+  return context.resume();
+}, () => context.suspend());
