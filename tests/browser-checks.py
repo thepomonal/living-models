@@ -12,6 +12,77 @@ sys.path.insert(0, str(ROOT / "production"))
 from build import pinned, reference, project, render
 
 
+def check_touch_controls(page, width, height, reduced):
+    controls = page.locator("#regimes")
+    field = page.locator("#field")
+    buttons = controls.get_by_role("button")
+    names = ["Labyrinth", "Spots", "Bifurcation", "Coral"]
+    values = [(0.035, 0.060), (0.030, 0.062),
+              (0.0367, 0.0649), (0.0545, 0.062)]
+
+    def model():
+        return page.evaluate("""() => {
+          let result; const table = console.table;
+          console.table = value => { result = value };
+          try { morphos.inspect() } finally { console.table = table }
+          return result;
+        }""")
+
+    def selected(index):
+        state = model()
+        assert state["regime"] == names[index]
+        assert (state["F"], state["K"]) == values[index]
+        for i in range(4):
+            expect(buttons.nth(i)).to_have_attribute("aria-pressed", str(i == index).lower())
+
+    assert buttons.count() == 5
+    selected(0)
+    for button in buttons.all():
+        box = button.bounding_box()
+        assert box["width"] >= 44 and box["height"] >= 44, box
+        assert box["x"] >= 0 and box["x"] + box["width"] <= width, box
+        assert box["y"] >= 0 and box["y"] + box["height"] < height * .6, box
+    for action in ("click", "tap"):
+        for i, name in enumerate(names):
+            getattr(buttons.nth(i), action)()
+            selected(i)
+            expect(page.locator("#live")).to_have_text(name + " regime")
+        getattr(buttons.nth(4), action)()
+        expect(page.locator("#live")).to_have_text("Culture reseeded")
+        selected(3)
+
+    if reduced:
+        page.touchscreen.tap(width // 2, height // 2)
+        disturbed = field.evaluate("e => e.toDataURL()")
+        buttons.nth(4).tap()
+        assert disturbed != field.evaluate("e => e.toDataURL()")
+        expect(page.locator("#live")).to_have_text("Culture reseeded")
+
+    for i, key in enumerate("1234"):
+        field.press(key)
+        selected(i)
+    buttons.nth(1).focus()
+    page.keyboard.press("Space")
+    selected(1)
+    buttons.nth(2).focus()
+    page.keyboard.press("Enter")
+    selected(2)
+    field.press("r")
+    expect(page.locator("#live")).to_have_text("Culture reseeded")
+    selected(2)
+    page.locator("#info").click()
+    assert controls.evaluate("e => e.inert")
+    page.keyboard.press("Escape")
+    assert not controls.evaluate("e => e.inert")
+    expect(page.locator("#info")).to_be_focused()
+    page.set_viewport_size(dict(width=height, height=width))
+    for button in buttons.all():
+        box = button.bounding_box()
+        assert box["x"] >= 0 and box["x"] + box["width"] <= height, box
+        assert box["y"] >= 0 and box["y"] + box["height"] <= width, box
+    page.set_viewport_size(dict(width=width, height=height))
+
+
 def check(browser, path, width, height, reduced):
     print(path.name, width, height, reduced, flush=True)
     page = browser.new_page(viewport=dict(width=width, height=height), offline=True,
@@ -54,6 +125,8 @@ def check(browser, path, width, height, reduced):
         expect(loc("#editorial")).to_have_class("receded")
         field.press("Space")
         assert before != field.evaluate("e=>e.toDataURL()")
+        if path.name == "morphogenesis-touch-candidate.html":
+            check_touch_controls(page, width, height, reduced)
         for key in "1234r":
             field.press(key)
         expect(loc("#live")).to_have_text("Culture reseeded")
