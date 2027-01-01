@@ -40,3 +40,5 @@ python3 -m venv .venv
 ```
 
 Set CHROMIUM to a local Chromium executable to use an existing installation. Add --diesel followed by the original review file path to check that private reference. The public workflow runs without it. Both builds run offline at 1280 × 800 and 390 × 844. The phone case emulates touch and reduced motion. See [acceptance](../tests/acceptance.md) before distributing a model.
+
+For the approved content-free experiential and study-aid template input examples, see [examples](examples/README.md). These are development fixtures only. Run `python3 tests/template-checks.py` to verify their exact assembled artifacts and interface behavior on the supported test viewports.

@@ -1,0 +1,1 @@
+#parts g{cursor:pointer}#parts g:focus-visible,#parts g.chosen{stroke:#ffd08a;stroke-width:2;outline:none}#parts:has(.chosen) g:not(.chosen){opacity:.35}
