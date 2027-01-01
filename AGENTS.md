@@ -9,3 +9,5 @@ Run applicable static and browser regression checks before human review. Correct
 Implementer, reviewer and convergence responsibilities are distinct. The convergence role rejects builds with failed or missing required evidence. Conflicts with approved references require explicit resolution.
 
 Read production/DESIGN-SYSTEM.md and production/README.md. Run python3 tests/browser-checks.py and follow tests/acceptance.md. Keep approved artifacts pinned and unchanged. Record missing independent or educator review explicitly.
+
+Apply the if/then interface-change rules in production/DESIGN-SYSTEM.md before adding buttons, slides, modals, animation, sound, or concepts. Never introduce scrollbars inside slides or modals. Paginate or seek approved copy/layout revision if content does not fit; clipping and unreachable content are failures. Compare the actual visible control set and geometry against the approved family before review.
