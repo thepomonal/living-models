@@ -28,10 +28,16 @@ def fit(page):
       const panels=[deck,...deck.querySelectorAll('article,#atlas,#studyPanel,nav,#unitIndex,#operationControls,#answers')].filter(visible);
       for(const e of panels){
         const s=getComputedStyle(e);
-        if(['scroll','auto'].includes(s.overflowX)||['scroll','auto'].includes(s.overflowY))
-          result.push('scrollable '+e.id);
-        if(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)
-          result.push('overflow '+e.id);
+        // Auto overflow is inert when content fits. Reject actual
+        // overflow (also if hidden), forced scrollbars and scrollbar gutters;
+        // do not confuse a dormant legacy CSS declaration with a scrollbar.
+        if(s.overflowX==='scroll'||s.overflowY==='scroll')
+          result.push('forced scrollbar '+e.id);
+        if(e.scrollWidth>e.clientWidth||e.scrollHeight>e.clientHeight)
+          result.push('overflow '+e.id+': '+e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight);
+        const gutterX=e.offsetWidth-e.clientWidth-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);
+        const gutterY=e.offsetHeight-e.clientHeight-parseFloat(s.borderTopWidth)-parseFloat(s.borderBottomWidth);
+        if(gutterX>2||gutterY>2)result.push('scrollbar gutter '+e.id);
         if(!fits(box(e)))result.push('panel out of viewport '+e.id);
       }
       const buttons=[...deck.querySelectorAll('button')].filter(visible);
