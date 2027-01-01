@@ -83,6 +83,44 @@ def check(browser, path, width, height, reduced):
             button.click()
             b = loc("#copy").bounding_box()
             assert b["y"] >= 0 and b["y"]+b["height"] <= height, b
+            if path.name == "morphogenesis-primer-review.html":
+                # Candidate-only receipt: no internal scrolling or invisible
+                # clipping, and every rendered text line fits without
+                # overlapping navigation or the dismiss control.
+                result = deck.evaluate("""deck => {
+                    const box = el => el.getBoundingClientRect();
+                    const limits = new DOMRect(0, 0, innerWidth, innerHeight);
+                    const within = r => r.left >= limits.left - 1 &&
+                        r.top >= limits.top - 1 && r.right <= limits.right + 1 &&
+                        r.bottom <= limits.bottom + 1;
+                    const hit = (a,b) => a.left < b.right - 1 &&
+                        a.right > b.left + 1 && a.top < b.bottom - 1 &&
+                        a.bottom > b.top + 1;
+                    const errors = [];
+                    const checks = [deck, ...deck.querySelectorAll('article,h2,p,nav')];
+                    for (const el of checks) {
+                        const style = getComputedStyle(el);
+                        if (['scroll','auto'].includes(style.overflowX) ||
+                            ['scroll','auto'].includes(style.overflowY))
+                            errors.push('scrollable: '+el.tagName+'#'+el.id);
+                        if (el.scrollWidth > el.clientWidth+2 ||
+                            el.scrollHeight > el.clientHeight+2)
+                            errors.push('overflow: '+el.tagName+'#'+el.id);
+                        if (!within(box(el))) errors.push('out of viewport: '+el.tagName+'#'+el.id);
+                    }
+                    const controls = [...deck.querySelectorAll('nav button,#close')].map(box);
+                    for (const el of deck.querySelectorAll('#heading,#copy')) {
+                        const range = document.createRange(); range.selectNodeContents(el);
+                        for (const r of range.getClientRects()) {
+                            if (!within(r)) errors.push('text clipped: '+el.id);
+                            if (controls.some(c => hit(r,c))) errors.push('control overlap: '+el.id);
+                        }
+                    }
+                    for (const c of controls) if (!within(c)) errors.push('control out of viewport');
+                    return {slide:deck.querySelector('#num').textContent, errors};
+                }""")
+                print("PRIMER fit/no-scroll", width, height, result, flush=True)
+                assert not result["errors"], result
     else:
         loc("#unitIndex button").first.click()
         expect(loc("#unitTitle")).to_be_visible()
